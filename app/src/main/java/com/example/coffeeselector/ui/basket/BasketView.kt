@@ -191,18 +191,18 @@ fun BasketListPreview() {
         mapOf(
             "coffee_1" to ItemDataClass(
                 itemName = "Flat White",
-                itemPrice = 3.50,
-                itemDescription = "Double shot espresso with velvety steamed milk."
+                itemPrice = 3.30,
+                itemDescription = "I Think its a half milk and coffee thing"
             ),
             "coffee_2" to ItemDataClass(
                 itemName = "Iced Caramel Latte",
-                itemPrice = 4.20,
-                itemDescription = "Chilled espresso with caramel syrup and oat milk."
+                itemPrice = 4.10,
+                itemDescription = "Normally far too sugary, especially as its cold "
             ),
             "pastry_1" to ItemDataClass(
-                itemName = "Almond Croissant",
-                itemPrice = 3.00,
-                itemDescription = "Flaky butter croissant filled with sweet almond frangipane."
+                itemName = "Croissant",
+                itemPrice = 3.25,
+                itemDescription = "Moon pastry that's buttery and flaky."
             )
         )
     }

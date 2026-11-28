@@ -1,0 +1,59 @@
+* https://developer.android.com/reference/java/util/Date#Date(int,%20int,%20int)
+ * regex pattern code:
+ * https://www.servicenow.com/community/itsm-forum/required-regex-for-mobile-number-validation/m-p/651990
+ * https://blog.logrocket.com/guide-regular-expression-kotlin/
+ * Regular expression:
+ * https://www.baeldung.com/kotlin/regular-expressions
+ * https://stackoverflow.com/questions/5871793/remove-punctuation-from-string-with-regex
+ 
+* https://rockthejvm.com/articles/functional-error-handling-in-kotlin-part-2-result-and-either
+ * Method	What it does
+ * Result.success(Unit)	Signals a void/write operation succeeded.
+ * Result.success(data)	Signals a read operation succeeded and attaches data.
+ * Result.failure(e)	Captures an exception without crashing the app.
+ * .fold(onSuccess, onFailure)	Handles both branches and returns a single result.
+ * .isSuccess / .isFailure	Boolean checks if you prefer standard if/else statements.
+ *
+
+* https://firebase.google.com/docs/database/android/read-and-write
+ * https://firebase.google.com/docs/firestore/manage-data/add-data#kotlin
+ * https://firebase.google.com/docs/rules/basics
+ * https://firebase.google.com/docs/firestore/query-data/get-data
+ * Decided after some issues to try an await function which requires a Coroutines
+ * https://developer.android.com/topic/libraries/architecture/coroutines
+ * https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-triple/
+
+* https://developer.android.com/develop/ui/compose/components/button
+ * rounded corner button:
+ * https://stackoverflow.com/questions/75083981/how-to-define-shape-for-button-in-jetpack-compose-when-using-material-design-3
+ * Lazy column guide:
+ * https://developer.android.com/develop/ui/compose/lists
+
+ * https://developer.android.com/develop/ui/compose/graphics/images/material
+ * https://fonts.google.com/icons
+
+ * https://developer.android.com/topic/libraries/architecture/viewmodel
+ * was using localDate but ran into problems with firebase natively reading it
+ * guide to passing mutable status messages
+ * https://developers.arcgis.com/kotlin/programming-patterns/manage-geoview-state/#viewmodel-pattern
+ * mutable state flow
+ * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-mutable-state-flow/
+ * guide on using coroutines in viewModel scope
+ * https://developer.android.com/kotlin/coroutines#use-coroutines-for-main-safety
+
+ * This is going to act as my router to each of my pages.
+ * I will start to make this following a Kotlin guide:
+ * https://kotlinlang.org/docs/multiplatform/compose-navigation-routing.html#sample-project
+ * It contains some sample code that I intend to adapt to my project
+ * Using this guide my toast messages where made
+ * https://developer.android.com/guide/topics/ui/notifiers/toasts
+ * As well as:
+ * https://www.scaler.com/topics/toast-in-kotlin/
+ * but mainly this for context issues I was having
+ * https://pinakinvox.com/blog/android-ui-tutorial-how-to-implement-and-customize-toast-on-android
+ * This will be my guide for checking what users are logged in
+ * https://firebase.google.com/docs/auth/web/manage-users#web_2
+ * guide for state management:
+ * https://developers.arcgis.com/kotlin/programming-patterns/manage-geoview-state/#using-the-viewmodel-in-a-composable
+ * talks about why to use launch effects
+ * https://composables.com/blog/side-effects

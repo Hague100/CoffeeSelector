@@ -146,34 +146,33 @@ fun MenuList(
     }
 }
 
+
+
+
 @Preview(showBackground = true)
 @Composable
 fun MenuListPreview() {
     val sampleMenuItems = remember {
         mapOf(
             "item_1" to ItemDataClass(
-                id = "item_1",
-                itemName = "Classic Burger",
-                itemPrice = 12.50,
-                itemDescription = "Juicy beef patty with lettuce, tomato, and house sauce."
+                itemName = "Flat White",
+                itemPrice = 3.30,
+                itemDescription = "I Think its a half milk and coffee thing"
             ),
             "item_2" to ItemDataClass(
-                id = "item_2",
-                itemName = "Truffle Fries",
-                itemPrice = 5.00,
-                itemDescription = "Crispy fries tossed in truffle oil and Parmesan."
+                itemName = "Iced Caramel Latte",
+                itemPrice = 4.10,
+                itemDescription = "Normally far too sugary, especially as its cold "
             ),
             "item_3" to ItemDataClass(
-                id = "item_3",
-                itemName = "Seasonal Tart",
-                itemPrice = 7.25,
-                itemDescription = "Freshly baked pastry with seasonal fruit."
+                itemName = "Croissant",
+                itemPrice = 3.25,
+                itemDescription = "Moon pastry that's buttery and flaky."
             ),
             "item_4" to ItemDataClass(
-                id = "item_4",
-                itemName = "Iced Matcha Latte",
-                itemPrice = 4.50,
-                itemDescription = "Ceremonial grade matcha whisked with oat milk."
+                itemName = "Croissant2",
+                itemPrice = 3.25,
+                itemDescription = "Moon pastry that's buttery and flaky."
             )
         )
     }

@@ -20,7 +20,8 @@ data class OrderDataClass(
     val dateTimeOrderCollected: Date? = null,
     val totalCost: Double = 0.0,
     val canceled: Boolean = false,
-    val rating: Int? = null
+    val rating: Int? = null,
+    val reviewMessage: String? = null
 ) {
     @get:Exclude
     val formattedCost: String

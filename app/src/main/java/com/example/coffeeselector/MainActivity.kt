@@ -381,6 +381,9 @@ class MainActivity : ComponentActivity() {
                                 validationMessage = statusMessage,
                                 onUpdateRating = { newRating ->
                                     orderViewModel.updateRating(route.orderId, newRating)
+                                },
+                                onUpdateReviewMessage = { newReviewMessage->
+                                    orderViewModel.updateReviewMessage(route.orderId, newReviewMessage)
                                 }
                             )
                         }

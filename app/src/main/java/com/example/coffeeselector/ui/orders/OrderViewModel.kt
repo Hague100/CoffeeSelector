@@ -207,6 +207,22 @@ class OrderViewModel(
                 }
         }
     }
+
+    fun updateReviewMessage(orderId: String, reviewMessage: String?) {
+        viewModelScope.launch {
+            orderRepository.updateOrderAttribute(orderId, "reviewMessage", reviewMessage)
+                .onSuccess {
+                    _orderData.value = _orderData.value?.copy(reviewMessage = reviewMessage)
+                    _statusMessage.value = "review Message submitted!"
+                }
+                .onFailure { exception ->
+                    _statusMessage.value = exception.message ?: "Failed to submit review Message"
+                }
+        }
+    }
+
+
+
 //    fun clearStatusMessage() { _statusMessage.value = null }
 
 

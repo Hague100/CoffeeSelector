@@ -295,9 +295,11 @@ fun OrderOverview(
     orderDC: OrderDataClass,
     collectItemDC: (String) -> ItemDataClass,
     validationMessage: String?,
-    onUpdateRating: (Int) -> Unit
+    onUpdateRating: (Int) -> Unit,
+    onUpdateReviewMessage: (String) -> Unit
 ){
     var rating by rememberSaveable(orderId, orderDC.rating) { mutableStateOf(orderDC.rating?.toString() ?: "") }
+    var reviewMessage by rememberSaveable(orderId, orderDC.reviewMessage) { mutableStateOf(orderDC.reviewMessage ?: "")}
     var message: String? by rememberSaveable { mutableStateOf(validationMessage) }
     LaunchedEffect(validationMessage) {
         message = validationMessage
@@ -350,15 +352,27 @@ fun OrderOverview(
                     )
                     Text(text = " / 5", fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp))
                 }
+                Spacer(modifier = Modifier.padding(all = 5.dp))
+                TextField(
+                    value = reviewMessage,
+                    onValueChange = { newValue ->
+                        if (newValue.length <= 200) reviewMessage = newValue
+
+                    },
+                    enabled = orderDC.dateTimeOrderCollected != null,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text)
+                )
                 AnimatedVisibility(visible = !message.isNullOrBlank()) {
                     message?.let { Text(text = it, color = MaterialTheme.colorScheme.error) }
                 }
             }
             Button({
                 val parsedRating = rating.trim().toIntOrNull()
+                val parsedReview = reviewMessage.trim()
                 if (parsedRating != null && parsedRating in 1..5) {
                     message = null
                     onUpdateRating(parsedRating)
+                    onUpdateReviewMessage(parsedReview)
                 } else message = "Please enter a rating between 1 and 5"
             }, enabled = orderDC.dateTimeOrderCollected != null
             ) { Text(text = "Submit") }
@@ -410,7 +424,8 @@ fun OrderOverviewCompletedPreview() {
             testItems[itemId] ?: ItemDataClass(itemName = "Unknown Item")
         },
         validationMessage = null,
-        onUpdateRating = {}
+        onUpdateRating = {},
+        {}
     )
 }
 
@@ -442,7 +457,8 @@ fun OrderOverviewReadyPreview() {
             mockItems[itemId] ?: ItemDataClass(itemName = "Unknown Item")
         },
         validationMessage = null,
-        onUpdateRating = {}
+        onUpdateRating = {},
+        {}
     )
 }
 
